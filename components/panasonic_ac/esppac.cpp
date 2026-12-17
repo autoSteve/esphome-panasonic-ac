@@ -1,6 +1,7 @@
 #include "esppac.h"
 
 #include "esphome/core/log.h"
+#include "esphome/core/version.h"
 
 #include "time.h"
 
@@ -51,7 +52,11 @@ namespace esphome
       this->target_temperature_state_ = 255;
       this->swing_mode_state_ = 255;
 
+    #if ESPHOME_VERSION_CODE >= VERSION_CODE(2026, 7, 0)
+      this->today_consumption_pref_ = this->make_entity_preference<double>();
+    #else
       this->today_consumption_pref_ = global_preferences->make_preference<double>(this->get_object_id_hash());
+    #endif
       this->today_consumption_pref_.load(&this->today_consumption);
     }
 
